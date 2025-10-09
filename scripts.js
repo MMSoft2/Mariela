@@ -618,3 +618,46 @@ function showNotification(message, type = "info") {
     }, 300);
   }, 3000);
 }
+// Agregar botón de cierre y clic fuera del modal dinámicamente
+["modalPropiedad", "auth-modal", "booking-modal"].forEach((id) => {
+  const modal = document.getElementById(id);
+  if (!modal) return;
+
+  const modalContent = modal.firstElementChild;
+  if (!modalContent) return;
+
+  // Crear botón X si no existe
+  if (!modalContent.querySelector(".modal-close-btn")) {
+    const closeBtn = document.createElement("button");
+    closeBtn.innerHTML = "&times;";
+    closeBtn.className =
+      "modal-close-btn absolute top-2 right-2 text-gray-500 hover:text-gray-800 text-2xl font-bold";
+    closeBtn.onclick = () => {
+      if (id === "modalPropiedad") cerrarModal();
+      if (id === "auth-modal") closeAuthModal();
+      if (id === "booking-modal") closeBookingModal();
+    };
+    modalContent.appendChild(closeBtn);
+  }
+
+  // Cierre al hacer clic fuera del contenido
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      if (id === "modalPropiedad") cerrarModal();
+      if (id === "auth-modal") closeAuthModal();
+      if (id === "booking-modal") closeBookingModal();
+    }
+  });
+});
+
+// Cerrar modales con ESC
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (!document.getElementById("modalPropiedad").classList.contains("hidden"))
+      cerrarModal();
+    if (!document.getElementById("auth-modal").classList.contains("hidden"))
+      closeAuthModal();
+    if (!document.getElementById("booking-modal").classList.contains("hidden"))
+      closeBookingModal();
+  }
+});
